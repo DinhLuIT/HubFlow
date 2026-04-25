@@ -60,3 +60,25 @@ export interface CreateRepoConfig {
   /** Initialize with README (default: true) */
   autoInit?: boolean
 }
+
+/** Parameters for the git deploy flow */
+export interface GitDeployParams {
+  folderPath: string
+  repoUrl: string
+  commitMessage: string
+}
+
+/** Result of a single git step */
+export interface StepResult {
+  step: string
+  success: boolean
+  output?: string
+  error?: string
+}
+
+/** Result of the full git deploy flow */
+export interface GitFlowResult {
+  success: boolean
+  steps: StepResult[]
+  error?: string
+}

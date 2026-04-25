@@ -76,6 +76,22 @@ export class GitHubService {
   }
 
   /**
+   * Check if a given organization exists.
+   */
+  async validateOrganization(orgName: string): Promise<boolean> {
+    if (!this.octokit || !orgName.trim()) {
+      return false
+    }
+    try {
+      await this.octokit.rest.orgs.get({ org: orgName.trim() })
+      return true
+    } catch (error) {
+      console.error(`[GitHubService] Failed to validate organization ${orgName}:`, error)
+      return false
+    }
+  }
+
+  /**
    * Create a new GitHub repository.
    * Supports both personal repos and organization repos.
    */

@@ -1,7 +1,8 @@
-import { app, shell, BrowserWindow, ipcMain, safeStorage } from 'electron'
+import { app, shell, BrowserWindow, ipcMain, safeStorage, dialog } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import Store from 'electron-store'
+import { executeGitFlow, type GitDeployParams, type GitFlowResult } from './git.service'
 import icon from '../../resources/icon.png?asset'
 
 // ── Secure Store Setup ──────────────────────────────────────
@@ -104,6 +105,46 @@ app.whenReady().then(() => {
       console.error('[HubFlow] Failed to delete token:', error)
       return false
     }
+  })
+
+  // ── IPC: Git Deploy ───────────────────────────────────────
+  // Executes the full git init → add → commit → push flow
+  ipcMain.handle(
+    'git-deploy',
+    async (_event, params: GitDeployParams): Promise<GitFlowResult> => {
+      console.log('[HubFlow] Starting git deploy for:', params.folderPath)
+
+      // Retrieve decrypted token for git authentication
+      let token = ''
+      const encryptedBase64 = store.get('encryptedToken') as string | undefined
+      if (encryptedBase64 && safeStorage.isEncryptionAvailable()) {
+        token = safeStorage.decryptString(Buffer.from(encryptedBase64, 'base64'))
+      }
+      if (!token) {
+        return { success: false, steps: [], error: 'No GitHub token available for authentication' }
+      }
+
+      const result = await executeGitFlow({ ...params, token })
+      if (result.success) {
+        console.log('[HubFlow] Git deploy completed successfully')
+      } else {
+        console.error('[HubFlow] Git deploy failed:', result.error)
+      }
+      return result
+    }
+  )
+
+  // ── IPC: Select Folders ────────────────────────────────────
+  // Opens native folder picker dialog (supports multiple selection)
+  ipcMain.handle('select-folders', async (): Promise<string[]> => {
+    const result = await dialog.showOpenDialog({
+      properties: ['openDirectory', 'multiSelections'],
+      title: 'Chọn các folder để deploy'
+    })
+    if (result.canceled || result.filePaths.length === 0) {
+      return []
+    }
+    return result.filePaths
   })
 
   createWindow()
