@@ -134,6 +134,8 @@ npm run build:linux
 
 ---
 
+## [Tải project ở link đây !](https://drive.google.com/drive/u/0/folders/1Q1Bt9IMAfsF4D33lwbGzhFP87dQgiFCh)
+
 ## 📖 Hướng dẫn sử dụng
 
 ### Bước 1: Tạo GitHub Token
@@ -141,8 +143,10 @@ npm run build:linux
 1. Truy cập [GitHub Settings → Developer Settings → Personal Access Tokens](https://github.com/settings/tokens)
 2. Chọn **"Generate new token (classic)"**
 3. Đặt tên token (ví dụ: `HubFlow`)
-4. Chọn quyền **`repo`** (Full control of private repositories)
-5. Nhấn **Generate token** và copy token
+4. Chọn quyền **`repo`** (tích toàn bộ ô)
+5. Chọn quyền **`admin`** (tích toàn bộ ô)
+6. Chọn quyền **`user`** (tích `read:user`)
+7. Nhấn **Generate token** và copy token
 
 ### Bước 2: Kết nối với GitHub
 
