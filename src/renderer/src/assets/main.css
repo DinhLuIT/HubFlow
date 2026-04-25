@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/*
+ * HubFlow — Crimson Cream Design System
+ * ──────────────────────────────────────
+ * A warm, premium color palette inspired by
+ * PTIT Crimson + Ivory Cream tones.
+ */
+
+@theme {
+  /* ── Brand Red ── */
+  --color-brand-red: #991b1b;
+  --color-brand-red-vibrant: #dc2626;
+
+  /* ── Brand Background ── */
+  --color-brand-bg-main: #FDFCF0;
+  --color-brand-bg-surface: #F5F4E8;
+
+  /* ── Brand Text ── */
+  --color-brand-text: #2D2926;
+  --color-brand-text-muted: #716B64;
+
+  /* ── Status Colors ── */
+  --color-brand-green: #16a34a;
+  --color-brand-green-soft: #dcfce7;
+
+  /* ── Font Family ── */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* ── Custom Animations ── */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@utility animate-fade-in {
+  animation: fade-in 0.4s ease-out;
+}
+
+@utility animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
