@@ -13,10 +13,18 @@ const store = new Store<{ encryptedToken?: string }>()
 function createWindow(): void {
   // Create the browser window.
   const mainWindow = new BrowserWindow({
-    width: 900,
-    height: 670,
+    width: 720,
+    height: 720,
+    minWidth: 640,
+    minHeight: 460,
+    maxWidth: 820,
     show: false,
     autoHideMenuBar: true,
+    center: true,
+    resizable: true,
+    titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',
+    trafficLightPosition: { x: 16, y: 18 },
+    backgroundColor: '#131525',
     ...(process.platform === 'linux' ? { icon } : {}),
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),

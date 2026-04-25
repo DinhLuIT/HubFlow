@@ -143,6 +143,43 @@ export class GitHubService {
     }
   }
 
+  /**
+   * List repositories (paginated) for user or organization.
+   * @param page - Page number (1-indexed)
+   * @param perPage - Results per page (default 10)
+   * @param org - If provided, list repos for this organization
+   */
+  async listRepos(page = 1, perPage = 10, org?: string): Promise<{ repos: GitHubRepo[]; hasMore: boolean }> {
+    if (!this.octokit) throw new Error('Not authenticated')
+    try {
+      const params = { per_page: perPage, page, sort: 'updated' as const, direction: 'desc' as const }
+      const { data } = org
+        ? await this.octokit.rest.repos.listForOrg({ org, ...params, type: 'all' })
+        : await this.octokit.rest.repos.listForAuthenticatedUser({ ...params })
+
+      const repos: GitHubRepo[] = data.map(r => ({
+        id: r.id,
+        name: r.name,
+        full_name: r.full_name,
+        description: r.description ?? null,
+        private: r.private,
+        html_url: r.html_url,
+        clone_url: r.clone_url,
+        language: r.language ?? null,
+        stargazers_count: r.stargazers_count ?? 0,
+        forks_count: r.forks_count ?? 0,
+        open_issues_count: r.open_issues_count ?? 0,
+        created_at: r.created_at ?? '',
+        updated_at: r.updated_at ?? '',
+        pushed_at: r.pushed_at ?? ''
+      }))
+      return { repos, hasMore: data.length === perPage }
+    } catch (error) {
+      console.error('[GitHubService] Failed to list repos:', error)
+      return { repos: [], hasMore: false }
+    }
+  }
+
   /** Disconnect — clear the Octokit instance */
   disconnect(): void {
     this.octokit = null
